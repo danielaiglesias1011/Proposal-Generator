@@ -4,10 +4,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Triangle, Download, Shield, Monitor, Zap, Users, Search, Cloud, Clock, Code, Filter, Settings, Target, TrendingUp, DollarSign, Check } from "lucide-react";
-import { proposalText } from "@/lib/proposal-content";
+import { Triangle, Download, X } from "lucide-react";
+import ProposalPreview from "@/components/ProposalPreview";
 
 export default function ProposalGenerator() {
+  const [showPreview, setShowPreview] = useState(false);
   const [formData, setFormData] = useState({
     clientName: '',
     clientContact: '',
@@ -24,6 +25,20 @@ export default function ProposalGenerator() {
     const { id, value } = e.target;
     setFormData(prev => ({ ...prev, [id]: value }));
   };
+
+  if (showPreview) {
+    return (
+      <div className="relative">
+        <Button 
+          onClick={() => setShowPreview(false)}
+          className="fixed top-6 right-6 z-50 bg-[#050D16] text-white hover:bg-slate-800 rounded-full w-12 h-12 p-0 shadow-2xl print:hidden"
+        >
+          <X className="w-6 h-6" />
+        </Button>
+        <ProposalPreview data={formData} />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#050D16] text-white font-sans selection:bg-cyan-500/30">
@@ -47,7 +62,7 @@ export default function ProposalGenerator() {
         {/* Form */}
         <form className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
           {/* Client */}
-          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl border-none">
             <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase mb-5">Client</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -59,7 +74,7 @@ export default function ProposalGenerator() {
                   value={formData.clientName}
                   onChange={handleInputChange}
                   placeholder="e.g. Stated Income Group"
-                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                   required
                 />
               </div>
@@ -72,14 +87,14 @@ export default function ProposalGenerator() {
                   value={formData.clientContact}
                   onChange={handleInputChange}
                   placeholder="e.g. Jeffrey Stanger"
-                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                 />
               </div>
             </div>
           </Card>
 
           {/* Rep */}
-          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl border-none">
             <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase mb-5">PeakIntent Rep</p>
             <div className="space-y-2">
               <Label htmlFor="presenterName" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
@@ -90,14 +105,14 @@ export default function ProposalGenerator() {
                 value={formData.presenterName}
                 onChange={handleInputChange}
                 placeholder="e.g. Andre Couderec"
-                className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                 required
               />
             </div>
           </Card>
 
           {/* Pricing */}
-          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl border-none">
             <div className="flex items-baseline gap-2 mb-5">
               <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase">Pricing</p>
               <span className="text-[#6B9AAE] text-[11px]">per lead</span>
@@ -105,7 +120,7 @@ export default function ProposalGenerator() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
               <div className="space-y-2">
                 <Label htmlFor="exPrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  Exclusive Leads <span className="text-[#00CFCF]">*</span>
+                  Exclusive <span className="text-[#00CFCF]">*</span>
                 </Label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00CFCF] font-bold text-[13px]">$</span>
@@ -113,14 +128,14 @@ export default function ProposalGenerator() {
                     id="exPrice"
                     value={formData.exPrice}
                     onChange={handleInputChange}
-                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                     required
                   />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="tracePrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  TraceAI Leads <span className="text-[#00CFCF]">*</span>
+                  TraceAI <span className="text-[#00CFCF]">*</span>
                 </Label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00CFCF] font-bold text-[13px]">$</span>
@@ -128,14 +143,14 @@ export default function ProposalGenerator() {
                     id="tracePrice"
                     value={formData.tracePrice}
                     onChange={handleInputChange}
-                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                     required
                   />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="blendedPrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  Blended Rate
+                  Blended
                 </Label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00CFCF] font-bold text-[13px]">$</span>
@@ -143,7 +158,7 @@ export default function ProposalGenerator() {
                     id="blendedPrice"
                     value={formData.blendedPrice}
                     onChange={handleInputChange}
-                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                   />
                 </div>
               </div>
@@ -151,34 +166,34 @@ export default function ProposalGenerator() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="trialLeads" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  Trial Volume <span className="text-[#6B9AAE] font-normal normal-case tracking-normal">(leads/week)</span>
+                  Trial Volume
                 </Label>
                 <Input
                   id="trialLeads"
                   value={formData.trialLeads}
                   onChange={handleInputChange}
-                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="blendedComp" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  Blended Composition
+                  Composition
                 </Label>
                 <Input
                   id="blendedComp"
                   value={formData.blendedComp}
                   onChange={handleInputChange}
-                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                 />
               </div>
             </div>
           </Card>
 
           {/* Optional Leads */}
-          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl border-none">
             <div className="flex items-baseline gap-2 mb-5">
               <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase">Optional Leads</p>
-              <span className="text-[#6B9AAE] text-[11px]">page 5 custom fields — leave blank to hide</span>
+              <span className="text-[#6B9AAE] text-[11px]">page 5 custom fields</span>
             </div>
             <div className="space-y-2">
               <Label htmlFor="optionalLeads" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
@@ -189,8 +204,8 @@ export default function ProposalGenerator() {
                 value={formData.optionalLeads}
                 onChange={handleInputChange}
                 rows={4}
-                placeholder="e.g.&#10;Property Type&#10;Estimated Property Value&#10;Monthly Rental Income&#10;Loan Amount Requested"
-                className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-3 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 resize-none min-h-[120px]"
+                placeholder="e.g.&#10;Property Type&#10;Estimated Value"
+                className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-3 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 resize-none min-h-[120px] border-none"
               />
             </div>
           </Card>
@@ -198,10 +213,11 @@ export default function ProposalGenerator() {
           {/* Generate Button */}
           <Button
             type="button"
+            onClick={() => setShowPreview(true)}
             className="w-full flex items-center justify-center gap-3 py-8 bg-[#00CFCF] text-[#0D1B2A] font-bold text-[17px] tracking-wide rounded-2xl shadow-[0_6px_36px_rgba(0,207,207,0.28)] hover:bg-[#00BABA] hover:shadow-[#00CFCF]/40 active:scale-[0.98] transition-all duration-300 mt-4 border-none"
           >
             <Download className="w-5 h-5 stroke-[2.5]" />
-            Generate Proposal PDF
+            Preview & Generate PDF
           </Button>
         </form>
       </div>
