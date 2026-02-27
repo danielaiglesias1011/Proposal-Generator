@@ -65,80 +65,66 @@ export default function ProposalPreview({ data }: PreviewProps) {
     <div id="proposal-render-root" className="bg-[#050D16] p-8 min-h-screen flex flex-col items-center gap-20 font-sans selection:bg-cyan-500/30 print:p-0 print:bg-white print:gap-0">
       
       {/* PAGE 1: THE COMMAND CENTER COVER */}
-      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.5)] flex flex-col p-24 print:shadow-none break-after-page border border-white/5">
+      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.5)] flex flex-col p-16 print:p-12 print:shadow-none break-after-page border border-white/5">
         <DecorationGrid />
         <div className="absolute top-0 right-0 w-[80%] h-[80%] bg-gradient-to-bl from-cyan-500/10 via-transparent to-transparent blur-[120px] rounded-full -translate-y-1/4 translate-x-1/4" />
-        <div className="absolute -left-20 top-1/4 w-40 h-[50%] bg-[#00CFCF]/5 blur-[80px] rounded-full" />
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex justify-between items-start">
-            <div className="space-y-4">
-              <Triangle className="w-12 h-12 text-[#00CFCF] fill-[#00CFCF]" />
-              <div className="h-1 w-24 bg-[#00CFCF] rounded-full" />
-            </div>
+            <Triangle className="w-10 h-10 text-[#00CFCF] fill-[#00CFCF]" />
             <div className="text-right">
-              <p className="text-[10px] uppercase tracking-[0.5em] text-white/40 font-black mb-1">Established</p>
-              <p className="text-sm font-mono text-white/60">MMXXVI</p>
+              <p className="text-[9px] uppercase tracking-[0.4em] text-white/40 font-black mb-1">Established</p>
+              <p className="text-xs font-mono text-white/60 tracking-widest uppercase">PeakIntent</p>
             </div>
           </div>
 
-          <div className="flex-1 flex flex-col justify-end pb-32">
-            <div className="space-y-12">
-              <div className="space-y-4">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] uppercase tracking-[0.4em] text-[#00CFCF] font-black">
+          <div className="flex-1 flex flex-col justify-end pb-24">
+            <div className="space-y-10">
+              <div className="space-y-3">
+                <span className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] uppercase tracking-[0.4em] text-[#00CFCF] font-black">
                   Strategic Growth Proposal
                 </span>
-                <h1 className="text-[110px] font-black tracking-[-0.05em] leading-[0.8] uppercase italic">
+                <h1 className="text-[90px] font-black tracking-[-0.05em] leading-[0.8] uppercase italic break-words">
                   {data.clientName || "ENTERPRISE"}
                 </h1>
               </div>
-              <div className="max-w-xl space-y-8">
-                <p className="text-2xl text-white/40 font-light leading-tight tracking-wide border-l-2 border-[#00CFCF] pl-8 py-2">
+              <div className="max-w-xl space-y-6">
+                <p className="text-xl text-white/40 font-light leading-tight tracking-wide border-l border-[#00CFCF] pl-6 py-1">
                   Transitioning organic traffic into high-velocity revenue assets. 
                 </p>
-                <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.6em] text-[#00CFCF] font-black">
-                  <Cpu className="w-4 h-4" />
-                  <span>Powered by TraceAI Verification</span>
-                </div>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 pt-16 border-t border-white/10 gap-20">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#00CFCF]" />
-                <p className="text-[9px] uppercase tracking-[0.3em] text-white/30 font-black">Recipient Entity</p>
-              </div>
-              <p className="text-4xl font-black tracking-tight">{data.clientContact || "Executive"}</p>
+          <div className="grid grid-cols-2 pt-12 border-t border-white/10 gap-12">
+            <div className="space-y-2">
+              <p className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-black">Recipient Entity</p>
+              <p className="text-3xl font-black tracking-tight leading-none">{data.clientContact || "Executive"}</p>
             </div>
-            <div className="space-y-4 text-right">
-              <div className="flex items-center gap-2 justify-end">
-                <p className="text-[9px] uppercase tracking-[0.3em] text-white/30 font-black">Issuing Officer</p>
-                <div className="w-1.5 h-1.5 rounded-full bg-white/40" />
-              </div>
-              <p className="text-4xl font-black tracking-tight text-[#00CFCF]">{data.presenterName || "Advisor"}</p>
+            <div className="space-y-2 text-right">
+              <p className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-black">Issuing Officer</p>
+              <p className="text-3xl font-black tracking-tight text-[#00CFCF] leading-none">{data.presenterName || "Advisor"}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* PAGE 2: ARCHITECTURE OF PROPOSAL */}
-      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-24 print:shadow-none break-after-page border border-white/5">
+      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-16 print:p-12 print:shadow-none break-after-page border border-white/5">
         <DecorationGrid />
         <PageHeader n="02" title="Architecture of Proposal" />
         <div className="flex-1 flex flex-col justify-center">
-          <div className="grid grid-cols-12 gap-12">
-            <div className="col-span-5 space-y-8">
-              <h2 className="text-7xl font-black tracking-tighter uppercase italic leading-[0.9]">
+          <div className="grid grid-cols-12 gap-8">
+            <div className="col-span-4 space-y-6">
+              <h2 className="text-6xl font-black tracking-tighter uppercase italic leading-[0.9]">
                 System <br />
                 <span className="text-[#00CFCF]">Index</span>
               </h2>
-              <p className="text-white/40 text-sm leading-relaxed max-w-[200px]">
+              <p className="text-white/40 text-xs leading-relaxed max-w-[180px]">
                 A modular breakdown of our lead generation framework and strategic delivery.
               </p>
             </div>
-            <div className="col-span-7 space-y-1">
+            <div className="col-span-8 space-y-px">
               {[
                 { n: '04', t: 'Executive Summary', d: 'High-level strategic alignment' },
                 { n: '05', t: 'Lead Gen Plan', d: 'Custom data field architecture' },
@@ -148,13 +134,12 @@ export default function ProposalPreview({ data }: PreviewProps) {
                 { n: '09', t: 'Engagement Terms', d: 'Pricing and velocity scale' },
                 { n: '10', t: 'Finalization', d: 'Authorization & next steps' }
               ].map((item, i) => (
-                <div key={i} className="group flex items-center gap-8 py-5 border-b border-white/5 hover:bg-white/[0.02] transition-colors px-4 rounded-xl">
-                  <span className="text-2xl font-black text-[#00CFCF] tabular-nums">0{i+1}</span>
+                <div key={i} className="group flex items-center gap-6 py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors px-3 rounded-xl">
+                  <span className="text-xl font-black text-[#00CFCF] tabular-nums">0{i+1}</span>
                   <div className="flex-1">
-                    <p className="text-xl font-bold tracking-tight group-hover:text-[#00CFCF] transition-colors">{item.t}</p>
-                    <p className="text-[10px] uppercase tracking-widest text-white/20 font-black">{item.d}</p>
+                    <p className="text-lg font-bold tracking-tight leading-none mb-1 group-hover:text-[#00CFCF] transition-colors">{item.t}</p>
+                    <p className="text-[9px] uppercase tracking-widest text-white/20 font-black leading-none">{item.d}</p>
                   </div>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all text-[#00CFCF]" />
                 </div>
               ))}
             </div>
@@ -164,36 +149,32 @@ export default function ProposalPreview({ data }: PreviewProps) {
       </section>
 
       {/* PAGE 4: THE STRATEGIC EDGE */}
-      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-24 print:shadow-none break-after-page border border-white/5">
+      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-16 print:p-12 print:shadow-none break-after-page border border-white/5">
         <DecorationGrid />
         <PageHeader n="04" title="Strategic Intelligence" />
-        <div className="space-y-20 flex-1 flex flex-col justify-center">
-          <div className="max-w-3xl">
-            <h2 className="text-7xl font-black tracking-tighter uppercase italic mb-8">Executive <span className="text-[#00CFCF]">Summary</span></h2>
-            <div className="flex gap-12">
-               <div className="w-1 h-32 bg-gradient-to-b from-[#00CFCF] to-transparent rounded-full flex-shrink-0" />
-               <p className="text-2xl text-white/60 leading-tight font-light italic">
+        <div className="space-y-12 flex-1 flex flex-col justify-center">
+          <div className="max-w-2xl">
+            <h2 className="text-5xl font-black tracking-tighter uppercase italic mb-6">Executive <span className="text-[#00CFCF]">Summary</span></h2>
+            <div className="flex gap-8">
+               <div className="w-0.5 h-24 bg-gradient-to-b from-[#00CFCF] to-transparent rounded-full flex-shrink-0" />
+               <p className="text-xl text-white/60 leading-tight font-light italic">
                 "{p.page4.body}"
                </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-px bg-white/10 rounded-[48px] overflow-hidden border border-white/10">
-            <div className="p-16 bg-[#050D16] space-y-6 relative group overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
-                <Shield className="w-32 h-32 text-[#00CFCF]" />
-              </div>
-              <p className="text-[10px] uppercase tracking-[0.5em] text-[#00CFCF] font-black">Asset Type A</p>
-              <h3 className="text-4xl font-black italic uppercase tracking-tighter">{p.page4.exclusiveTitle}</h3>
-              <p className="text-white/40 text-lg font-light leading-relaxed">{p.page4.exclusiveBody}</p>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="p-10 rounded-[32px] bg-white/[0.02] border border-white/10 space-y-4 relative group overflow-hidden">
+              <Shield className="w-8 h-8 text-[#00CFCF]" />
+              <p className="text-[8px] uppercase tracking-[0.4em] text-[#00CFCF] font-black">Asset Type A</p>
+              <h3 className="text-2xl font-black italic uppercase tracking-tighter leading-none">{p.page4.exclusiveTitle}</h3>
+              <p className="text-white/40 text-sm font-light leading-relaxed">{p.page4.exclusiveBody}</p>
             </div>
-            <div className="p-16 bg-[#050D16] space-y-6 relative group overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
-                <Fingerprint className="w-32 h-32 text-[#00CFCF]" />
-              </div>
-              <p className="text-[10px] uppercase tracking-[0.5em] text-[#00CFCF] font-black">Asset Type B</p>
-              <h3 className="text-4xl font-black italic uppercase tracking-tighter">{p.page4.traceTitle}</h3>
-              <p className="text-white/40 text-lg font-light leading-relaxed">{p.page4.traceBody}</p>
+            <div className="p-10 rounded-[32px] bg-white/[0.02] border border-white/10 space-y-4 relative group overflow-hidden">
+              <Fingerprint className="w-8 h-8 text-[#00CFCF]" />
+              <p className="text-[8px] uppercase tracking-[0.4em] text-[#00CFCF] font-black">Asset Type B</p>
+              <h3 className="text-2xl font-black italic uppercase tracking-tighter leading-none">{p.page4.traceTitle}</h3>
+              <p className="text-white/40 text-sm font-light leading-relaxed">{p.page4.traceBody}</p>
             </div>
           </div>
         </div>

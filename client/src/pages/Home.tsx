@@ -4,11 +4,12 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Triangle, Download, X } from "lucide-react";
+import { Triangle, Download, X, FileDown } from "lucide-react";
 import ProposalPreview from "@/components/ProposalPreview";
 
 export default function ProposalGenerator() {
   const [showPreview, setShowPreview] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [formData, setFormData] = useState({
     clientName: '',
     clientContact: '',
@@ -26,15 +27,37 @@ export default function ProposalGenerator() {
     setFormData(prev => ({ ...prev, [id]: value }));
   };
 
+  const downloadPDF = async () => {
+    setIsGenerating(true);
+    try {
+      // Use the browser's print functionality which is optimized for the PDF layout
+      window.print();
+    } catch (error) {
+      console.error('PDF Generation failed:', error);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
   if (showPreview) {
     return (
       <div className="relative">
-        <Button 
-          onClick={() => setShowPreview(false)}
-          className="fixed top-6 right-6 z-50 bg-[#050D16] text-white hover:bg-slate-800 rounded-full w-12 h-12 p-0 shadow-2xl print:hidden"
-        >
-          <X className="w-6 h-6" />
-        </Button>
+        <div className="fixed top-6 right-6 z-50 flex gap-3 print:hidden">
+          <Button 
+            onClick={downloadPDF}
+            disabled={isGenerating}
+            className="bg-[#00CFCF] text-[#050D16] hover:bg-[#00BABA] rounded-full px-6 font-bold shadow-2xl flex gap-2"
+          >
+            <FileDown className="w-5 h-5" />
+            {isGenerating ? 'Generating...' : 'Download PDF'}
+          </Button>
+          <Button 
+            onClick={() => setShowPreview(false)}
+            className="bg-[#050D16] text-white hover:bg-slate-800 rounded-full w-12 h-12 p-0 shadow-2xl"
+          >
+            <X className="w-6 h-6" />
+          </Button>
+        </div>
         <ProposalPreview data={formData} />
       </div>
     );
