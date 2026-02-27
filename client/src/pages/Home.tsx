@@ -1,0 +1,210 @@
+import React, { useState } from 'react';
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Triangle, Download, Shield, Monitor, Zap, Users, Search, Cloud, Clock, Code, Filter, Settings, Target, TrendingUp, DollarSign, Check } from "lucide-react";
+import { proposalText } from "@/lib/proposal-content";
+
+export default function ProposalGenerator() {
+  const [formData, setFormData] = useState({
+    clientName: '',
+    clientContact: '',
+    presenterName: '',
+    exPrice: '85',
+    tracePrice: '10',
+    blendedPrice: '40',
+    trialLeads: '10',
+    blendedComp: '10 Exclusive + 15 TraceAI',
+    optionalLeads: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({ ...prev, [id]: value }));
+  };
+
+  return (
+    <div className="min-h-screen bg-[#050D16] text-white font-sans selection:bg-cyan-500/30">
+      <div className="max-w-[680px] mx-auto px-6 py-14">
+        {/* Header */}
+        <div className="text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
+          <div className="inline-flex items-center gap-2.5 bg-[#0D1B2A] border border-white/[0.08] rounded-xl px-5 py-2.5 mb-6 shadow-xl shadow-cyan-500/5">
+            <Triangle className="w-4 h-4 text-[#00CFCF] fill-[#00CFCF]" />
+            <span className="font-bold text-[#00CFCF] tracking-wide text-[15px]">
+              Peak<em className="not-italic text-white">Intent</em>
+            </span>
+          </div>
+          <h1 className="font-bold text-[38px] text-white leading-tight mb-3 tracking-tight">
+            Proposal Generator
+          </h1>
+          <p className="text-[#6B9AAE] text-[14px] leading-relaxed max-w-sm mx-auto">
+            Fill in the fields below to instantly generate a client-ready PDF proposal.
+          </p>
+        </div>
+
+        {/* Form */}
+        <form className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+          {/* Client */}
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+            <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase mb-5">Client</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="clientName" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  Company Name <span className="text-[#00CFCF]">*</span>
+                </Label>
+                <Input
+                  id="clientName"
+                  value={formData.clientName}
+                  onChange={handleInputChange}
+                  placeholder="e.g. Stated Income Group"
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="clientContact" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  Contact Name
+                </Label>
+                <Input
+                  id="clientContact"
+                  value={formData.clientContact}
+                  onChange={handleInputChange}
+                  placeholder="e.g. Jeffrey Stanger"
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                />
+              </div>
+            </div>
+          </Card>
+
+          {/* Rep */}
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+            <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase mb-5">PeakIntent Rep</p>
+            <div className="space-y-2">
+              <Label htmlFor="presenterName" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                Presented By <span className="text-[#00CFCF]">*</span>
+              </Label>
+              <Input
+                id="presenterName"
+                value={formData.presenterName}
+                onChange={handleInputChange}
+                placeholder="e.g. Andre Couderec"
+                className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                required
+              />
+            </div>
+          </Card>
+
+          {/* Pricing */}
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+            <div className="flex items-baseline gap-2 mb-5">
+              <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase">Pricing</p>
+              <span className="text-[#6B9AAE] text-[11px]">per lead</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              <div className="space-y-2">
+                <Label htmlFor="exPrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  Exclusive Leads <span className="text-[#00CFCF]">*</span>
+                </Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00CFCF] font-bold text-[13px]">$</span>
+                  <Input
+                    id="exPrice"
+                    value={formData.exPrice}
+                    onChange={handleInputChange}
+                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                    required
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="tracePrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  TraceAI Leads <span className="text-[#00CFCF]">*</span>
+                </Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00CFCF] font-bold text-[13px]">$</span>
+                  <Input
+                    id="tracePrice"
+                    value={formData.tracePrice}
+                    onChange={handleInputChange}
+                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                    required
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="blendedPrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  Blended Rate
+                </Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00CFCF] font-bold text-[13px]">$</span>
+                  <Input
+                    id="blendedPrice"
+                    value={formData.blendedPrice}
+                    onChange={handleInputChange}
+                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="trialLeads" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  Trial Volume <span className="text-[#6B9AAE] font-normal normal-case tracking-normal">(leads/week)</span>
+                </Label>
+                <Input
+                  id="trialLeads"
+                  value={formData.trialLeads}
+                  onChange={handleInputChange}
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="blendedComp" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  Blended Composition
+                </Label>
+                <Input
+                  id="blendedComp"
+                  value={formData.blendedComp}
+                  onChange={handleInputChange}
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10"
+                />
+              </div>
+            </div>
+          </Card>
+
+          {/* Optional Leads */}
+          <Card className="bg-[#112438] border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+            <div className="flex items-baseline gap-2 mb-5">
+              <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase">Optional Leads</p>
+              <span className="text-[#6B9AAE] text-[11px]">page 5 custom fields — leave blank to hide</span>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="optionalLeads" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                Custom Lead Fields
+              </Label>
+              <Textarea
+                id="optionalLeads"
+                value={formData.optionalLeads}
+                onChange={handleInputChange}
+                rows={4}
+                placeholder="e.g.&#10;Property Type&#10;Estimated Property Value&#10;Monthly Rental Income&#10;Loan Amount Requested"
+                className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-3 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 resize-none min-h-[120px]"
+              />
+            </div>
+          </Card>
+
+          {/* Generate Button */}
+          <Button
+            type="button"
+            className="w-full flex items-center justify-center gap-3 py-8 bg-[#00CFCF] text-[#0D1B2A] font-bold text-[17px] tracking-wide rounded-2xl shadow-[0_6px_36px_rgba(0,207,207,0.28)] hover:bg-[#00BABA] hover:shadow-[#00CFCF]/40 active:scale-[0.98] transition-all duration-300 mt-4 border-none"
+          >
+            <Download className="w-5 h-5 stroke-[2.5]" />
+            Generate Proposal PDF
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+}
