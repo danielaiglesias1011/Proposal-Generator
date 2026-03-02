@@ -23,7 +23,7 @@ const DecorationGrid = () => (
 );
 
 const PageHeader = ({ n, title }: { n: string; title: string }) => (
-  <div className="relative z-20 flex justify-between items-end border-b border-white/10 pb-8 mb-12 print:mb-8">
+  <div className="relative z-20 flex justify-between items-end border-b border-white/10 pb-8 mb-8 print:mb-6">
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
         <Triangle className="w-4 h-4 text-[#00CFCF] fill-[#00CFCF]" />
@@ -42,17 +42,10 @@ const PageFooter = () => (
   <div className="relative z-20 mt-auto pt-8 border-t border-white/10 flex justify-between items-center">
     <div className="flex items-center gap-6">
       <div className="flex flex-col">
-        <span className="text-[8px] uppercase tracking-[0.3em] text-white/20 font-black">Authentication</span>
-        <span className="text-[10px] font-mono text-white/40 tracking-tight">PX-2990-SECURE</span>
-      </div>
-      <div className="w-px h-6 bg-white/5" />
-      <div className="flex flex-col">
-        <span className="text-[8px] uppercase tracking-[0.3em] text-white/20 font-black">Classification</span>
-        <span className="text-[10px] font-mono text-[#00CFCF] tracking-tight">HIGH-INTENT PROPOSAL</span>
+        <span className="text-[10px] font-mono text-white/40 tracking-tight italic">PeakIntent Strategic Lead Generation Framework</span>
       </div>
     </div>
     <div className="flex flex-col items-end">
-      <span className="text-[8px] uppercase tracking-[0.3em] text-white/20 font-black">Network</span>
       <span className="text-[10px] font-mono text-white/40 tracking-tight">www.peakintent.com</span>
     </div>
   </div>
@@ -109,16 +102,16 @@ export default function ProposalPreview({ data }: PreviewProps) {
         </div>
       </section>
 
-      {/* PAGE 2: ARCHITECTURE OF PROPOSAL */}
+      {/* PAGE 2: TABLE OF CONTENTS */}
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-16 print:p-12 print:shadow-none break-after-page border border-white/5">
         <DecorationGrid />
-        <PageHeader n="02" title="Architecture of Proposal" />
+        <PageHeader n="02" title="Table of Contents" />
         <div className="flex-1 flex flex-col justify-center">
           <div className="grid grid-cols-12 gap-8">
             <div className="col-span-4 space-y-6">
               <h2 className="text-6xl font-black tracking-tighter uppercase italic leading-[0.9]">
-                System <br />
-                <span className="text-[#00CFCF]">Index</span>
+                Table of <br />
+                <span className="text-[#00CFCF]">Contents</span>
               </h2>
               <p className="text-white/40 text-xs leading-relaxed max-w-[180px]">
                 A modular breakdown of our lead generation framework and strategic delivery.
@@ -135,7 +128,7 @@ export default function ProposalPreview({ data }: PreviewProps) {
                 { n: '10', t: 'Finalization', d: 'Authorization & next steps' }
               ].map((item, i) => (
                 <div key={i} className="group flex items-center gap-6 py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors px-3 rounded-xl">
-                  <span className="text-xl font-black text-[#00CFCF] tabular-nums">0{i+1}</span>
+                  <span className="text-xl font-black text-[#00CFCF] tabular-nums">{item.n}</span>
                   <div className="flex-1">
                     <p className="text-lg font-bold tracking-tight leading-none mb-1 group-hover:text-[#00CFCF] transition-colors">{item.t}</p>
                     <p className="text-[9px] uppercase tracking-widest text-white/20 font-black leading-none">{item.d}</p>
@@ -166,13 +159,11 @@ export default function ProposalPreview({ data }: PreviewProps) {
           <div className="grid grid-cols-2 gap-4">
             <div className="p-10 rounded-[32px] bg-white/[0.02] border border-white/10 space-y-4 relative group overflow-hidden">
               <Shield className="w-8 h-8 text-[#00CFCF]" />
-              <p className="text-[8px] uppercase tracking-[0.4em] text-[#00CFCF] font-black">Asset Type A</p>
               <h3 className="text-2xl font-black italic uppercase tracking-tighter leading-none">{p.page4.exclusiveTitle}</h3>
               <p className="text-white/40 text-sm font-light leading-relaxed">{p.page4.exclusiveBody}</p>
             </div>
             <div className="p-10 rounded-[32px] bg-white/[0.02] border border-white/10 space-y-4 relative group overflow-hidden">
               <Fingerprint className="w-8 h-8 text-[#00CFCF]" />
-              <p className="text-[8px] uppercase tracking-[0.4em] text-[#00CFCF] font-black">Asset Type B</p>
               <h3 className="text-2xl font-black italic uppercase tracking-tighter leading-none">{p.page4.traceTitle}</h3>
               <p className="text-white/40 text-sm font-light leading-relaxed">{p.page4.traceBody}</p>
             </div>
@@ -182,47 +173,47 @@ export default function ProposalPreview({ data }: PreviewProps) {
       </section>
 
       {/* PAGE 6: TRANSMISSION PROTOCOL */}
-      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-24 print:shadow-none break-after-page border border-white/5">
+      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-16 print:p-12 print:shadow-none break-after-page border border-white/5">
         <DecorationGrid />
         <PageHeader n="06" title="Transmission Protocol" />
-        <div className="space-y-24 flex-1 flex flex-col justify-center">
-          <div className="space-y-12">
+        <div className="flex-1 flex flex-col justify-center space-y-16">
+          <div className="space-y-8">
             <h2 className="text-4xl font-black tracking-tighter uppercase italic flex items-center gap-6">
               Exclusive Lead <span className="text-[#00CFCF]">Lifecycle</span>
               <div className="h-px flex-1 bg-white/10" />
             </h2>
-            <div className="grid grid-cols-4 gap-8">
+            <div className="grid grid-cols-4 gap-4">
               {p.page6.exSteps.map((step, i) => (
-                <div key={i} className="space-y-6 group">
-                  <div className="relative">
-                    <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl font-black text-[#00CFCF] group-hover:bg-[#00CFCF] group-hover:text-[#050D16] transition-all duration-500">
-                      0{i+1}
-                    </div>
-                    {i < 3 && <ArrowRight className="absolute top-1/2 -right-8 -translate-y-1/2 w-6 h-6 text-white/10" />}
+                <div key={i} className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4 relative group transition-all hover:bg-white/[0.05]">
+                  <div className="w-10 h-10 rounded-xl bg-[#00CFCF] text-[#050D16] flex items-center justify-center text-xl font-black">
+                    {i+1}
                   </div>
-                  <p className="text-sm font-black uppercase tracking-widest leading-tight w-2/3">{step}</p>
+                  <p className="text-[11px] font-black uppercase tracking-widest leading-tight">{step}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="p-16 rounded-[48px] bg-white text-[#050D16] relative overflow-hidden group">
-            <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#00CFCF]/10 rounded-full blur-[60px]" />
-            <div className="relative z-10 space-y-12">
-               <h2 className="text-4xl font-black tracking-tighter uppercase italic">TraceAI <span className="text-[#00CFCF]">Pipeline</span></h2>
-               <div className="flex flex-wrap gap-4">
-                 {p.page6.traceRow1.map((item, i) => (
-                   <div key={i} className="px-6 py-3 rounded-2xl bg-[#050D16] text-[#00CFCF] text-xs font-black uppercase tracking-widest border border-[#00CFCF]/20">
-                     {item}
-                   </div>
-                 ))}
-                 <div className="px-6 py-3 rounded-2xl bg-[#00CFCF] text-[#050D16] text-xs font-black uppercase tracking-widest">
-                    Verification Complete
-                 </div>
+          <div className="space-y-8">
+            <h2 className="text-4xl font-black tracking-tighter uppercase italic flex items-center gap-6">
+              TraceAI <span className="text-[#00CFCF]">Pipeline</span>
+              <div className="h-px flex-1 bg-white/10" />
+            </h2>
+            <div className="grid grid-cols-4 gap-4">
+              {p.page6.traceRow1.map((item, i) => (
+                <div key={i} className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 space-y-2 text-center group transition-all hover:border-[#00CFCF]/50">
+                  <p className="text-[9px] font-black uppercase tracking-widest text-white/30">Phase 0{i+1}</p>
+                  <p className="text-[11px] font-black uppercase tracking-widest text-[#00CFCF]">{item}</p>
+                </div>
+              ))}
+            </div>
+            <div className="p-8 rounded-[32px] bg-white text-[#050D16] flex items-center justify-between">
+               <div className="flex items-center gap-4">
+                 <Cpu className="w-6 h-6 text-[#00CFCF]" />
+                 <p className="text-xs font-black uppercase tracking-[0.2em]">Verification Protocol Active</p>
                </div>
-               <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-black/40">
-                  <BarChart3 className="w-4 h-4" />
-                  <span>Real-time dashboard updates active</span>
+               <div className="px-4 py-1.5 rounded-full bg-[#050D16] text-[#00CFCF] text-[9px] font-black uppercase tracking-widest">
+                  Live Sync
                </div>
             </div>
           </div>
