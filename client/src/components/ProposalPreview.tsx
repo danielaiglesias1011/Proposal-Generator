@@ -51,11 +51,11 @@ const PageFooter = () => (
   </div>
 );
 
-export default function ProposalPreview({ data }: PreviewProps) {
+export default function ProposalPreview({ data, innerRef }: PreviewProps & { innerRef?: React.RefObject<HTMLDivElement> }) {
   const p = proposalText;
 
   return (
-    <div id="proposal-render-root" className="bg-[#050D16] p-8 min-h-screen flex flex-col items-center gap-20 font-sans selection:bg-cyan-500/30 print:p-0 print:bg-[#050D16] print:gap-0 print:block print:absolute print:top-0 print:left-0">
+    <div ref={innerRef} id="proposal-render-root" className="bg-[#050D16] p-8 min-h-screen flex flex-col items-center gap-20 font-sans selection:bg-cyan-500/30 print:p-0 print:bg-[#050D16] print:gap-0 print:block print:absolute print:top-0 print:left-0">
       
       {/* PAGE 1: COVER */}
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-12 print:shadow-none break-after-page border border-white/5 print:bg-[#050D16] print:text-white">
