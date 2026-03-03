@@ -285,21 +285,29 @@
   html, body {
     margin: 0 !important;
     padding: 0 !important;
-    height: 100% !important;
     width: 8.5in !important;
+    height: 11in !important;
     background-color: #050D16 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     color-scheme: dark !important;
+    overflow: visible !important;
   }
+  #root {
+    display: block !important;
+  }
+  /* Target the preview container specifically to ensure it doesn't offset content */
   #proposal-render-root {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
-    gap: 0 !important;
+    width: 8.5in !important;
+    height: auto !important;
     background-color: #050D16 !important;
     display: block !important;
-    width: 8.5in !important;
-    min-height: 100% !important;
+    transform: none !important;
   }
   section {
     display: flex !important;
@@ -308,8 +316,6 @@
     page-break-after: always !important;
     margin: 0 !important;
     padding: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
     width: 8.5in !important;
     height: 11in !important;
     position: relative !important;
@@ -318,11 +324,18 @@
     color: white !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    box-shadow: none !important;
+    border: none !important;
+    left: 0 !important;
+    top: 0 !important;
   }
-  /* Force ALL elements to keep their colors and backgrounds */
+  /* Force dark background and colors for all elements in PDF */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+  section, #proposal-render-root, html, body {
+    background-color: #050D16 !important;
   }
   /* Ensure backgrounds are forced on containers */
   div, section, span, h1, h2, h3, p {
