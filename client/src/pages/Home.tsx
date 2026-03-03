@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Triangle, Download, X, FileDown } from "lucide-react";
+import { Triangle, Download, X, FileDown, Loader2 } from "lucide-react";
 import ProposalPreview from "@/components/ProposalPreview";
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 export default function ProposalGenerator() {
   const [showPreview, setShowPreview] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const previewRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     clientName: '',
     clientContact: '',
@@ -28,10 +31,61 @@ export default function ProposalGenerator() {
   };
 
   const downloadPDF = async () => {
+    if (!previewRef.current) return;
     setIsGenerating(true);
+    
     try {
-      // Use the browser's print functionality which is optimized for the PDF layout
-      window.print();
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+        compress: true
+      });
+
+      const pages = previewRef.current.querySelectorAll('section');
+      
+      for (let i = 0; i < pages.length; i++) {
+        const page = pages[i] as HTMLElement;
+        
+        const canvas = await html2canvas(page, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#050D16',
+          logging: false,
+          width: 794,
+          height: 1123,
+          windowWidth: 794,
+          windowHeight: 1123,
+          onclone: (clonedDoc) => {
+            const el = clonedDoc.getElementById('proposal-render-root');
+            if (el) {
+              el.style.width = '210mm';
+              el.style.display = 'block';
+              el.style.padding = '0';
+              el.style.margin = '0';
+              el.style.position = 'static';
+              el.style.transform = 'none';
+            }
+            clonedDoc.querySelectorAll('section').forEach(s => {
+              const sect = s as HTMLElement;
+              sect.style.width = '210mm';
+              sect.style.height = '297mm';
+              sect.style.display = 'block';
+              sect.style.margin = '0';
+              sect.style.padding = '64px'; // Match the 16 unit padding (p-16)
+            });
+          }
+        });
+
+        if (i > 0) pdf.addPage();
+        
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        // A4 dimensions: 210 x 297 mm
+        pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+      }
+
+      const safeName = formData.clientName.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'proposal';
+      pdf.save(`PeakIntent_Proposal_${safeName}.pdf`);
     } catch (error) {
       console.error('PDF Generation failed:', error);
     } finally {
@@ -48,7 +102,7 @@ export default function ProposalGenerator() {
             disabled={isGenerating}
             className="bg-[#00CFCF] text-[#050D16] hover:bg-[#00BABA] rounded-full px-6 font-bold shadow-2xl flex gap-2"
           >
-            <FileDown className="w-5 h-5" />
+            {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : <FileDown className="w-5 h-5" />}
             {isGenerating ? 'Generating...' : 'Download PDF'}
           </Button>
           <Button 
@@ -58,7 +112,7 @@ export default function ProposalGenerator() {
             <X className="w-6 h-6" />
           </Button>
         </div>
-        <ProposalPreview data={formData} />
+        <ProposalPreview data={formData} innerRef={previewRef} />
       </div>
     );
   }
