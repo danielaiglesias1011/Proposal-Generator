@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -30,11 +30,25 @@ export default function ProposalGenerator() {
     setFormData(prev => ({ ...prev, [id]: value }));
   };
 
+  useEffect(() => {
+    if (showPreview) {
+      console.log("Preview mode active, ref status:", previewRef.current);
+    }
+  }, [showPreview]);
+
   const downloadPDF = async () => {
-    if (!previewRef.current) return;
+    if (!previewRef.current) {
+      console.error('Preview ref is null');
+      return;
+    }
     setIsGenerating(true);
+    console.log('Starting PDF generation with html2canvas...');
     
     try {
+      // Ensure the element is visible for capture
+      const originalStyle = previewRef.current.style.display;
+      previewRef.current.style.display = 'block';
+
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -43,15 +57,21 @@ export default function ProposalGenerator() {
       });
 
       const pages = previewRef.current.querySelectorAll('section');
+      console.log(`Found ${pages.length} pages to render`);
       
+      if (pages.length === 0) {
+        throw new Error('No sections found in previewRef');
+      }
+
       for (let i = 0; i < pages.length; i++) {
         const page = pages[i] as HTMLElement;
+        console.log(`Rendering page ${i + 1}/${pages.length}...`);
         
         const canvas = await html2canvas(page, {
           scale: 2,
           useCORS: true,
           backgroundColor: '#050D16',
-          logging: false,
+          logging: true,
           width: 794,
           height: 1123,
           windowWidth: 794,
@@ -65,6 +85,7 @@ export default function ProposalGenerator() {
               el.style.margin = '0';
               el.style.position = 'static';
               el.style.transform = 'none';
+              el.style.visibility = 'visible';
             }
             clonedDoc.querySelectorAll('section').forEach(s => {
               const sect = s as HTMLElement;
@@ -72,22 +93,27 @@ export default function ProposalGenerator() {
               sect.style.height = '297mm';
               sect.style.display = 'block';
               sect.style.margin = '0';
-              sect.style.padding = '64px'; // Match the 16 unit padding (p-16)
+              sect.style.padding = '64px';
+              sect.style.visibility = 'visible';
+              sect.style.opacity = '1';
             });
           }
         });
 
         if (i > 0) pdf.addPage();
-        
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        // A4 dimensions: 210 x 297 mm
         pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
       }
 
       const safeName = formData.clientName.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'proposal';
+      console.log(`Saving PDF as PeakIntent_Proposal_${safeName}.pdf`);
       pdf.save(`PeakIntent_Proposal_${safeName}.pdf`);
+      
+      // Restore original display
+      previewRef.current.style.display = originalStyle;
     } catch (error) {
-      console.error('PDF Generation failed:', error);
+      console.error('PDF Generation failed error details:', error);
+      alert('PDF generation failed. Check console for details.');
     } finally {
       setIsGenerating(false);
     }
@@ -96,7 +122,7 @@ export default function ProposalGenerator() {
   if (showPreview) {
     return (
       <div className="relative">
-        <div className="fixed top-6 right-6 z-50 flex gap-3 print:hidden">
+        <div className="fixed top-6 right-6 z-[9999] flex gap-3 print:hidden">
           <Button 
             onClick={downloadPDF}
             disabled={isGenerating}
