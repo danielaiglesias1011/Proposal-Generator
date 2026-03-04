@@ -4,14 +4,15 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Triangle, Download, X, FileDown, Loader2 } from "lucide-react";
+import { Triangle, Download, X, FileDown, Loader2, Check } from "lucide-react";
 import ProposalPreview from "@/components/ProposalPreview";
-import jsPDF from 'jspdf';
+import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 
 export default function ProposalGenerator() {
   const [showPreview, setShowPreview] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generateSuccess, setGenerateSuccess] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     clientName: '',
@@ -41,14 +42,14 @@ export default function ProposalGenerator() {
       console.error('Preview ref is null');
       return;
     }
+    
     setIsGenerating(true);
-    console.log('Starting PDF generation with html2canvas...');
+    setGenerateSuccess(false);
     
     try {
-      // Ensure the element is visible for capture
-      const originalStyle = previewRef.current.style.display;
-      previewRef.current.style.display = 'block';
-
+      // Allow UI to update with loading state
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -57,21 +58,23 @@ export default function ProposalGenerator() {
       });
 
       const pages = previewRef.current.querySelectorAll('section');
-      console.log(`Found ${pages.length} pages to render`);
       
       if (pages.length === 0) {
         throw new Error('No sections found in previewRef');
       }
 
+      // Temporarily store the original styles
+      const originalDisplay = previewRef.current.style.display;
+      previewRef.current.style.display = 'block';
+
       for (let i = 0; i < pages.length; i++) {
         const page = pages[i] as HTMLElement;
-        console.log(`Rendering page ${i + 1}/${pages.length}...`);
         
         const canvas = await html2canvas(page, {
           scale: 2,
           useCORS: true,
           backgroundColor: '#050D16',
-          logging: true,
+          logging: false,
           width: 794,
           height: 1123,
           windowWidth: 794,
@@ -85,7 +88,6 @@ export default function ProposalGenerator() {
               el.style.margin = '0';
               el.style.position = 'static';
               el.style.transform = 'none';
-              el.style.visibility = 'visible';
             }
             clonedDoc.querySelectorAll('section').forEach(s => {
               const sect = s as HTMLElement;
@@ -94,9 +96,18 @@ export default function ProposalGenerator() {
               sect.style.display = 'block';
               sect.style.margin = '0';
               sect.style.padding = '64px';
-              sect.style.visibility = 'visible';
-              sect.style.opacity = '1';
+              // Force background for html2canvas
+              sect.style.backgroundColor = '#050D16';
             });
+            // Force fonts
+            const style = clonedDoc.createElement('style');
+            style.textContent = `
+              * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+              }
+            `;
+            clonedDoc.head.appendChild(style);
           }
         });
 
@@ -105,15 +116,18 @@ export default function ProposalGenerator() {
         pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
       }
 
+      // Restore original display
+      previewRef.current.style.display = originalDisplay;
+
       const safeName = formData.clientName.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'proposal';
-      console.log(`Saving PDF as PeakIntent_Proposal_${safeName}.pdf`);
       pdf.save(`PeakIntent_Proposal_${safeName}.pdf`);
       
-      // Restore original display
-      previewRef.current.style.display = originalStyle;
+      setGenerateSuccess(true);
+      setTimeout(() => setGenerateSuccess(false), 3000);
+      
     } catch (error) {
       console.error('PDF Generation failed error details:', error);
-      alert('PDF generation failed. Check console for details.');
+      alert('PDF generation failed. Please try again.');
     } finally {
       setIsGenerating(false);
     }
@@ -125,11 +139,21 @@ export default function ProposalGenerator() {
         <div className="fixed top-6 right-6 z-[9999] flex gap-3 print:hidden">
           <Button 
             onClick={downloadPDF}
-            disabled={isGenerating}
-            className="bg-[#00CFCF] text-[#050D16] hover:bg-[#00BABA] rounded-full px-6 font-bold shadow-2xl flex gap-2"
+            disabled={isGenerating || generateSuccess}
+            className={`rounded-full px-6 font-bold shadow-2xl flex gap-2 transition-all duration-300 ${
+              generateSuccess 
+                ? 'bg-emerald-500 text-white hover:bg-emerald-600' 
+                : 'bg-[#00CFCF] text-[#050D16] hover:bg-[#00BABA]'
+            }`}
           >
-            {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : <FileDown className="w-5 h-5" />}
-            {isGenerating ? 'Generating...' : 'Download PDF'}
+            {isGenerating ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : generateSuccess ? (
+              <Check className="w-5 h-5" />
+            ) : (
+              <FileDown className="w-5 h-5" />
+            )}
+            {isGenerating ? 'Generating...' : generateSuccess ? 'PDF Saved!' : 'Download PDF'}
           </Button>
           <Button 
             onClick={() => setShowPreview(false)}

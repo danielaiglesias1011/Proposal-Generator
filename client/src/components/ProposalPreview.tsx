@@ -51,7 +51,7 @@ const PageFooter = () => (
   </div>
 );
 
-export default function ProposalPreview({ data, innerRef }: PreviewProps & { innerRef?: React.RefObject<HTMLDivElement> }) {
+export default function ProposalPreview({ data, innerRef }: PreviewProps & { innerRef?: React.RefObject<HTMLDivElement | null> }) {
   const p = proposalText;
 
   return (
