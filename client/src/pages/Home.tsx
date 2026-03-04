@@ -7,7 +7,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Triangle, Download, X, FileDown, Loader2, Check } from "lucide-react";
 import ProposalPreview from "@/components/ProposalPreview";
 import { jsPDF } from 'jspdf';
-import html2canvas from 'html2canvas';
+// @ts-ignore
+import domtoimage from 'dom-to-image-more';
 
 export default function ProposalGenerator() {
   const [showPreview, setShowPreview] = useState(false);
@@ -50,10 +51,14 @@ export default function ProposalGenerator() {
       // Allow UI to update and fonts to load
       await new Promise(resolve => setTimeout(resolve, 1000));
       
+      // Use exact pixel dimensions for an 8.5x11 inch page at 96 DPI
+      const PAGE_WIDTH = 816;
+      const PAGE_HEIGHT = 1056;
+
       const pdf = new jsPDF({
         orientation: 'portrait',
-        unit: 'mm',
-        format: 'a4'
+        unit: 'px',
+        format: [PAGE_WIDTH, PAGE_HEIGHT]
       });
 
       const pages = previewRef.current.querySelectorAll('section');
@@ -65,27 +70,41 @@ export default function ProposalGenerator() {
       for (let i = 0; i < pages.length; i++) {
         const page = pages[i] as HTMLElement;
         
-        // Ensure all elements are visible and ready
+        // Temporarily force exact dimensions on the element to guarantee consistent capture
+        const originalWidth = page.style.width;
+        const originalHeight = page.style.height;
+        page.style.width = `${PAGE_WIDTH}px`;
+        page.style.height = `${PAGE_HEIGHT}px`;
         page.style.display = 'flex';
         
-        const canvas = await html2canvas(page, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#050D16',
-          logging: false,
-          allowTaint: true,
-          ignoreElements: (element) => {
-             // Let's completely strip out ANY complicated CSS filters/shadows for print
-             if (element.classList.contains('blur-[120px]')) return true;
-             // Ignore grid as it might cause issues with radial gradients
-             if (element.classList.contains('bg-[radial-gradient(circle_at_center,rgba(0,207,207,0.15)_1px,transparent_1px)]')) return true;
-             return false;
+        // Use dom-to-image-more which handles gradients and SVGs much better
+        const dataUrl = await domtoimage.toJpeg(page, {
+          quality: 0.98,
+          width: PAGE_WIDTH,
+          height: PAGE_HEIGHT,
+          style: {
+            transform: 'scale(1)',
+            transformOrigin: 'top left',
+          },
+          filter: (node: Node) => {
+            // Optional: filtering out specific nodes if needed, but dom-to-image handles them well
+            if (node instanceof HTMLElement) {
+               // We can keep the blur now! dom-to-image usually handles it fine.
+               // Just avoiding iframes/videos
+               if (node.tagName === 'IFRAME' || node.tagName === 'VIDEO') return false;
+            }
+            return true;
           }
         });
 
+        // Restore original dimensions
+        page.style.width = originalWidth;
+        page.style.height = originalHeight;
+
         if (i > 0) pdf.addPage();
-        const imgData = canvas.toDataURL('image/jpeg', 0.93);
-        pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+        
+        // Add image matching the exact dimensions of US Letter in pixels
+        pdf.addImage(dataUrl, 'JPEG', 0, 0, PAGE_WIDTH, PAGE_HEIGHT);
       }
 
       const safeName = formData.clientName.replace(/[^a-z0-9_\-\s]/gi, '').trim().replace(/\s+/g, '_') || 'proposal';
