@@ -17,7 +17,7 @@ interface PreviewProps {
 }
 
 const DecorationGrid = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.03] print:opacity-[0.01]">
+  <div data-html2canvas-ignore="true" className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.03] print:opacity-[0.01]">
     <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
   </div>
 );
@@ -60,7 +60,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       {/* PAGE 1: COVER */}
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-12 print:shadow-none break-after-page border border-white/5 print:bg-[#050D16] print:text-white">
         <DecorationGrid />
-        <div className="absolute top-0 right-0 w-[80%] h-[80%] bg-gradient-to-bl from-cyan-500/10 via-transparent to-transparent blur-[120px] rounded-full -translate-y-1/4 translate-x-1/4" />
+        <div data-html2canvas-ignore="true" className="absolute top-0 right-0 w-[80%] h-[80%] bg-gradient-to-bl from-cyan-500/10 via-transparent to-transparent blur-[120px] rounded-full -translate-y-1/4 translate-x-1/4" />
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex justify-between items-start">

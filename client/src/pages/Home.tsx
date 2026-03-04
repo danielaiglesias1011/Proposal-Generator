@@ -39,7 +39,7 @@ export default function ProposalGenerator() {
 
   const downloadPDF = async () => {
     if (!previewRef.current) {
-      console.error('Preview ref is null');
+      alert('Preview is not ready.');
       return;
     }
     
@@ -47,87 +47,57 @@ export default function ProposalGenerator() {
     setGenerateSuccess(false);
     
     try {
-      // Allow UI to update with loading state
-      await new Promise(resolve => setTimeout(resolve, 100));
+      // Allow UI to update and fonts to load
+      await new Promise(resolve => setTimeout(resolve, 1000));
       
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
-        format: 'a4',
-        compress: true
+        format: 'a4'
       });
 
       const pages = previewRef.current.querySelectorAll('section');
       
       if (pages.length === 0) {
-        throw new Error('No sections found in previewRef');
+        throw new Error("No pages found to render.");
       }
-
-      // Temporarily store the original styles
-      const originalDisplay = previewRef.current.style.display;
-      previewRef.current.style.display = 'block';
-
+      
       for (let i = 0; i < pages.length; i++) {
         const page = pages[i] as HTMLElement;
+        
+        // Ensure all elements are visible and ready
+        page.style.display = 'flex';
         
         const canvas = await html2canvas(page, {
           scale: 2,
           useCORS: true,
           backgroundColor: '#050D16',
           logging: false,
-          width: 794,
-          height: 1123,
-          windowWidth: 794,
-          windowHeight: 1123,
-          onclone: (clonedDoc) => {
-            const el = clonedDoc.getElementById('proposal-render-root');
-            if (el) {
-              el.style.width = '210mm';
-              el.style.display = 'block';
-              el.style.padding = '0';
-              el.style.margin = '0';
-              el.style.position = 'static';
-              el.style.transform = 'none';
-            }
-            clonedDoc.querySelectorAll('section').forEach(s => {
-              const sect = s as HTMLElement;
-              sect.style.width = '210mm';
-              sect.style.height = '297mm';
-              sect.style.display = 'block';
-              sect.style.margin = '0';
-              sect.style.padding = '64px';
-              // Force background for html2canvas
-              sect.style.backgroundColor = '#050D16';
-            });
-            // Force fonts
-            const style = clonedDoc.createElement('style');
-            style.textContent = `
-              * {
-                -webkit-print-color-adjust: exact !important;
-                color-adjust: exact !important;
-              }
-            `;
-            clonedDoc.head.appendChild(style);
+          allowTaint: true,
+          ignoreElements: (element) => {
+             // Let's completely strip out ANY complicated CSS filters/shadows for print
+             if (element.classList.contains('blur-[120px]')) return true;
+             // Ignore grid as it might cause issues with radial gradients
+             if (element.classList.contains('bg-[radial-gradient(circle_at_center,rgba(0,207,207,0.15)_1px,transparent_1px)]')) return true;
+             return false;
           }
         });
 
         if (i > 0) pdf.addPage();
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const imgData = canvas.toDataURL('image/jpeg', 0.93);
         pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
       }
 
-      // Restore original display
-      previewRef.current.style.display = originalDisplay;
-
-      const safeName = formData.clientName.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'proposal';
+      const safeName = formData.clientName.replace(/[^a-z0-9_\-\s]/gi, '').trim().replace(/\s+/g, '_') || 'proposal';
       pdf.save(`PeakIntent_Proposal_${safeName}.pdf`);
       
       setGenerateSuccess(true);
       setTimeout(() => setGenerateSuccess(false), 3000);
       
-    } catch (error) {
-      console.error('PDF Generation failed error details:', error);
-      alert('PDF generation failed. Please try again.');
+    } catch (error: any) {
+      console.error('PDF Error:', error);
+      alert(`Error generating PDF: ${error?.message || error}. Falling back to browser print.`);
+      window.print();
     } finally {
       setIsGenerating(false);
     }
