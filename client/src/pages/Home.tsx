@@ -7,8 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Triangle, Download, X, FileDown, Loader2, Check } from "lucide-react";
 import ProposalPreview from "@/components/ProposalPreview";
 import { jsPDF } from 'jspdf';
-// @ts-ignore
-import domtoimage from 'dom-to-image-more';
+import { toJpeg } from 'html-to-image';
 
 export default function ProposalGenerator() {
   const [showPreview, setShowPreview] = useState(false);
@@ -77,8 +76,8 @@ export default function ProposalGenerator() {
         page.style.height = `${PAGE_HEIGHT}px`;
         page.style.display = 'flex';
         
-        // Use dom-to-image-more which handles gradients and SVGs much better
-        const dataUrl = await domtoimage.toJpeg(page, {
+        // Use html-to-image which handles gradients and SVGs better
+        const dataUrl = await toJpeg(page, {
           quality: 0.98,
           width: PAGE_WIDTH,
           height: PAGE_HEIGHT,
@@ -86,13 +85,9 @@ export default function ProposalGenerator() {
             transform: 'scale(1)',
             transformOrigin: 'top left',
           },
-          filter: (node: Node) => {
-            // Optional: filtering out specific nodes if needed, but dom-to-image handles them well
-            if (node instanceof HTMLElement) {
-               // We can keep the blur now! dom-to-image usually handles it fine.
-               // Just avoiding iframes/videos
-               if (node.tagName === 'IFRAME' || node.tagName === 'VIDEO') return false;
-            }
+          filter: (node: HTMLElement) => {
+            // Optional: filtering out specific nodes if needed
+            if (node.tagName === 'IFRAME' || node.tagName === 'VIDEO') return false;
             return true;
           }
         });

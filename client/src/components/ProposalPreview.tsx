@@ -75,31 +75,39 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
             <div className="space-y-10">
               <div className="space-y-3">
                 <span className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] uppercase tracking-[0.4em] text-[#00CFCF] font-black">
-                  Strategic Growth Proposal
+                  Lead Generation Proposal For
                 </span>
                 <h1 className="text-[90px] font-black tracking-[-0.05em] leading-[0.8] uppercase italic break-words print:text-white">
                   {data.clientName || "ENTERPRISE"}
                 </h1>
-              </div>
-              <div className="max-w-xl space-y-6">
-                <p className="text-xl text-white/40 font-light leading-tight tracking-wide border-l border-[#00CFCF] pl-6 py-1 print:text-white/40">
-                  Transitioning organic traffic into high-velocity revenue assets. 
-                </p>
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-2 pt-12 border-t border-white/10 gap-12 print:border-white/10">
             <div className="space-y-2">
-              <p className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-black">Recipient Entity</p>
-              <p className="text-3xl font-black tracking-tight leading-none print:text-white">{data.clientContact || "Executive"}</p>
+              <p className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-black">Presented To:</p>
+              <p className="text-3xl font-black tracking-tight leading-none print:text-white">{data.clientContact || "Thomas Cox"}</p>
+              <p className="text-sm font-bold text-white/50">{data.clientName || "Lawrence Leavy and Associates"}</p>
             </div>
             <div className="space-y-2 text-right">
-              <p className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-black">Issuing Officer</p>
-              <p className="text-3xl font-black tracking-tight text-[#00CFCF] leading-none">{data.presenterName || "Advisor"}</p>
+              <p className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-black">Presented By:</p>
+              <p className="text-3xl font-black tracking-tight text-[#00CFCF] leading-none">{data.presenterName || "Andre Couderec"}</p>
+              <p className="text-sm font-bold text-white/50">PeakIntent</p>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* PAGE 1.5: THE QUOTE */}
+      <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden shadow-2xl flex flex-col p-16 print:p-16 print:shadow-none break-after-page border border-white/5">
+        <DecorationGrid />
+        <div className="flex-1 flex flex-col justify-center items-center text-center">
+          <h2 className="text-[80px] font-black tracking-tighter uppercase italic leading-[0.8] print:text-white max-w-3xl">
+            Leads that mean <span className="text-[#00CFCF]">business</span>,<br/>not just clicks.
+          </h2>
+        </div>
+        <PageFooter />
       </section>
 
       {/* PAGE 2: TABLE OF CONTENTS */}
@@ -294,7 +302,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
             <span className="text-[#00CFCF]">Benefits</span>
           </h2>
           <div className="grid grid-cols-3 gap-4">
-            {p.page7.collab.map((item, i) => (
+            {p.page6.collab.map((item, i) => (
               <div key={i} className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 space-y-3 print:bg-white/[0.05] print:border-white/10">
                 <Target className="w-6 h-6 text-[#00CFCF]" />
                 <p className="text-sm font-bold leading-tight print:text-white">{item}</p>
@@ -304,7 +312,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
           <div className="p-10 rounded-[40px] bg-[#00CFCF] text-[#050D16] print:shadow-none">
             <p className="text-[10px] font-black uppercase tracking-widest opacity-40 mb-6">Performance Matrix</p>
             <div className="grid grid-cols-2 gap-4">
-              {p.page7.benefits.map((benefit, i) => (
+              {p.page6.benefits.map((benefit, i) => (
                 <div key={i} className="flex gap-3 items-center">
                   <Check className="w-4 h-4 flex-shrink-0" />
                   <p className="text-sm font-black tracking-tight leading-none uppercase">{benefit}</p>
@@ -325,7 +333,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
             <div className="space-y-8">
               <h2 className="text-4xl font-black tracking-tighter uppercase italic print:text-white">Summary</h2>
               <div className="space-y-6">
-                {p.page8.conclusion.map((item, i) => (
+                {p.page7.conclusion.map((item, i) => (
                   <div key={i} className="space-y-1">
                     <p className="text-sm font-black text-[#00CFCF] uppercase tracking-widest">{item.title}</p>
                     <p className="text-xs text-white/40 leading-relaxed print:text-white/40">{item.body}</p>
@@ -336,7 +344,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
             <div className="space-y-8">
               <h2 className="text-4xl font-black tracking-tighter uppercase italic print:text-white">Roadmap</h2>
               <div className="space-y-4">
-                {p.page8.next.map((item, i) => (
+                {p.page7.next.map((item, i) => (
                   <div key={i} className="flex gap-4 items-start group">
                     <span className="text-lg font-black text-white/10 group-hover:text-[#00CFCF] print:text-white/20">0{i+1}</span>
                     <div className="space-y-0.5">
@@ -370,8 +378,8 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
 
                <div className="space-y-3">
                  {[
-                   { l: p.page9.exclusivePriceLabel, v: data.exPrice },
-                   { l: p.page9.tracePriceLabel, v: data.tracePrice },
+                   { l: p.page8.exclusivePriceLabel, v: data.exPrice },
+                   { l: p.page8.tracePriceLabel, v: data.tracePrice },
                    { l: 'Blended Target Rate', v: data.blendedPrice }
                  ].map((item, i) => (
                    <div key={i} className="flex justify-between items-center p-6 rounded-3xl bg-white/[0.03] border border-white/5 print:bg-white/[0.05] print:border-white/10">
@@ -401,7 +409,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
                <div className="p-10 rounded-[40px] border border-white/10 space-y-4 bg-gradient-to-br from-white/[0.05] to-transparent print:bg-white/[0.05] print:border-white/10">
                   <p className="text-[9px] font-black uppercase tracking-widest text-[#00CFCF]">Continuity</p>
                   <div className="space-y-2">
-                    {p.page9.payment.map((item, i) => (
+                    {p.page8.payment.map((item, i) => (
                       <div key={i} className="flex items-center gap-3 text-[10px] font-bold text-white/50 uppercase tracking-tighter print:text-white/60">
                         <div className="w-1 h-1 rounded-full bg-[#00CFCF]" />
                         {item}
