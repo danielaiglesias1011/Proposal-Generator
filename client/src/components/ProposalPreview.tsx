@@ -35,12 +35,11 @@ const Watermark = ({ n }: { n: string }) => (
 
 const PageHeader = ({ n, title }: { n: string; title: string }) => (
   <div className="relative z-20 flex justify-between items-end border-b border-white/10 pb-8 mb-8 print:mb-6">
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center gap-2">
-        <Triangle className="w-4 h-4 text-[#00CFCF] fill-[#00CFCF]" />
-        <span className="font-black text-xs tracking-[0.2em] text-white uppercase">PeakIntent</span>
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center">
+        <img src="/logo.png" alt="PeakIntent" className="h-5 object-contain" />
       </div>
-      <h3 className="text-[10px] uppercase tracking-[0.4em] text-white/50 font-bold ml-6">{title}</h3>
+      <h3 className="text-[10px] uppercase tracking-[0.4em] text-white/50 font-bold">{title}</h3>
     </div>
     <div className="flex flex-col items-end gap-1">
       <span className="text-[40px] font-black leading-none text-white/5 tracking-tighter tabular-nums">{n}</span>
@@ -80,9 +79,8 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex justify-between items-start">
-            <div className="flex items-center gap-4">
-               <Triangle className="w-16 h-16 text-[#00CFCF] fill-[#00CFCF]" />
-               <span className="font-black text-3xl tracking-[0.2em] text-white uppercase">PeakIntent</span>
+            <div className="flex items-center">
+               <img src="/logo.png" alt="PeakIntent" className="h-12 object-contain" />
             </div>
             <div className="text-right mt-2">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
@@ -318,7 +316,8 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
             <div className="grid grid-cols-4 gap-4">
               {p.page6.exSteps.map((step, i) => (
                 <div key={i} className="p-6 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-6 flex flex-col min-h-[140px]">
-                  <div className="w-12 h-12 rounded-xl bg-[#00CFCF] text-[#050D16] flex items-center justify-center text-xl font-black shadow-[0_0_15px_rgba(0,207,207,0.2)]">
+                  <div className="w-12 h-12 rounded-full border border-[#00CFCF]/30 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00CFCF]/20 to-transparent text-[#00CFCF] flex items-center justify-center text-xl font-black shadow-[0_0_15px_rgba(0,207,207,0.15)] relative">
+                    <div className="absolute inset-0 rounded-full border border-[#00CFCF]/50 scale-110 opacity-30" />
                     {i+1}
                   </div>
                   <p className="text-xs font-black uppercase tracking-widest leading-tight text-white mt-auto">{step}</p>
@@ -335,7 +334,8 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
             <div className="grid grid-cols-3 gap-4">
               {p.page6.traceRow1.map((item, i) => (
                 <div key={i} className="p-6 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-6 flex flex-col min-h-[140px]">
-                  <div className="w-12 h-12 rounded-xl bg-white/[0.08] text-[#00CFCF] flex items-center justify-center text-xl font-black border border-white/10">
+                  <div className="w-12 h-12 rounded-full border border-[#00CFCF]/30 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00CFCF]/20 to-transparent text-[#00CFCF] flex items-center justify-center text-xl font-black shadow-[0_0_15px_rgba(0,207,207,0.15)] relative">
+                    <div className="absolute inset-0 rounded-full border border-[#00CFCF]/50 scale-110 opacity-30" />
                     {i+1}
                   </div>
                   <p className="text-xs font-black uppercase tracking-widest leading-tight text-white mt-auto">{item}</p>
@@ -515,7 +515,9 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex justify-between items-start">
-             <Triangle className="w-16 h-16 text-[#050D16] fill-[#050D16]" />
+             <div className="flex items-center">
+                <img src="/logo.png" alt="PeakIntent" className="h-12 object-contain filter invert" style={{ filter: 'brightness(0) saturate(100%)' }} />
+             </div>
              <div className="text-right">
                 <p className="text-xs font-black uppercase tracking-widest opacity-60">PeakIntent</p>
              </div>
