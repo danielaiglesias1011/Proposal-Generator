@@ -181,45 +181,45 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
         <DecorationGrid />
         <Watermark n="04" />
         <PageHeader n="04" title="Executive Summary" />
-        <div className="space-y-12 flex-1 flex flex-col justify-center relative z-10">
-          <div className="max-w-4xl space-y-8">
-            <h2 className="text-7xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
+        <div className="space-y-6 flex-1 flex flex-col justify-center relative z-10">
+          <div className="max-w-4xl space-y-4">
+            <h2 className="text-6xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
               Executive <br />
               <span className="text-[#00CFCF]">Summary</span>
             </h2>
-            <div className="flex gap-8 items-stretch">
+            <div className="flex gap-5 items-stretch">
                <div className="w-1.5 bg-[#00CFCF] rounded-full flex-shrink-0" />
-               <p className="text-2xl text-white/80 leading-relaxed font-light italic print:text-white/80">
+               <p className="text-lg text-white/80 leading-snug font-light italic print:text-white/80">
                 "{replaceVars(p.page4.body, data.clientName)}"
                </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6">
-            <div className="p-8 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-4 print:bg-white/[0.05] print:border-white/10">
-              <ShieldCheck className="w-10 h-10 text-[#00CFCF]" />
-              <h3 className="text-2xl font-black italic uppercase tracking-tight leading-none print:text-white">{p.page4.exclusiveTitle}</h3>
-              <p className="text-white/60 text-sm font-light leading-relaxed print:text-white/50">{p.page4.exclusiveBody}</p>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="p-5 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-2 print:bg-white/[0.05] print:border-white/10">
+              <ShieldCheck className="w-8 h-8 text-[#00CFCF]" />
+              <h3 className="text-lg font-black italic uppercase tracking-tight leading-none print:text-white">{p.page4.exclusiveTitle}</h3>
+              <p className="text-white/60 text-xs font-light leading-relaxed print:text-white/50">{p.page4.exclusiveBody}</p>
             </div>
-            <div className="p-8 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-4 print:bg-white/[0.05] print:border-white/10">
-              <Radar className="w-10 h-10 text-[#00CFCF]" />
-              <h3 className="text-2xl font-black italic uppercase tracking-tight leading-none print:text-white">{p.page4.traceTitle}</h3>
-              <p className="text-white/60 text-sm font-light leading-relaxed print:text-white/50">{p.page4.traceBody}</p>
+            <div className="p-5 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-2 print:bg-white/[0.05] print:border-white/10">
+              <Radar className="w-8 h-8 text-[#00CFCF]" />
+              <h3 className="text-lg font-black italic uppercase tracking-tight leading-none print:text-white">{p.page4.traceTitle}</h3>
+              <p className="text-white/60 text-xs font-light leading-relaxed print:text-white/50">{p.page4.traceBody}</p>
             </div>
           </div>
 
-          <div className="p-8 rounded-[24px] bg-white/[0.02] border border-white/5">
-             <h3 className="text-sm font-black tracking-widest uppercase text-[#00CFCF] mb-6 flex items-center gap-4">
+          <div className="p-5 rounded-[24px] bg-white/[0.02] border border-white/5">
+             <h3 className="text-xs font-black tracking-widest uppercase text-[#00CFCF] mb-4 flex items-center gap-4">
                 Why PeakIntent
                 <div className="h-px flex-1 bg-white/10" />
              </h3>
-             <div className="grid grid-cols-2 gap-y-6 gap-x-12">
+             <div className="grid grid-cols-2 gap-y-3 gap-x-8">
                 {p.page4.why.map((item, i) => (
-                  <div key={i} className="flex gap-4 items-start">
-                    <CheckCircle2 className="w-6 h-6 text-[#00CFCF] flex-shrink-0 mt-0.5" />
+                  <div key={i} className="flex gap-3 items-start">
+                    <CheckCircle2 className="w-5 h-5 text-[#00CFCF] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold text-white text-sm block mb-1">{item.bold}</span>
-                      <span className="text-white/50 text-xs leading-relaxed">{item.text}</span>
+                      <span className="font-bold text-white text-xs block mb-0.5">{item.bold}</span>
+                      <span className="text-white/50 text-[10px] leading-relaxed">{item.text}</span>
                     </div>
                   </div>
                 ))}
