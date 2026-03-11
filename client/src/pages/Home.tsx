@@ -169,11 +169,8 @@ export default function ProposalGenerator() {
       <div className="max-w-[680px] mx-auto px-6 py-14">
         {/* Header */}
         <div className="text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
-          <div className="inline-flex items-center gap-2.5 bg-[#0D1B2A] border border-white/[0.08] rounded-xl px-5 py-2.5 mb-6 shadow-xl shadow-cyan-500/5">
-            <Triangle className="w-4 h-4 text-[#00CFCF] fill-[#00CFCF]" />
-            <span className="font-bold text-[#00CFCF] tracking-wide text-[15px]">
-              Peak<em className="not-italic text-white">Intent</em>
-            </span>
+          <div className="inline-flex items-center justify-center mb-6">
+            <img src="/logo.png" alt="PeakIntent" className="h-10 object-contain drop-shadow-2xl" />
           </div>
           <h1 className="font-bold text-[38px] text-white leading-tight mb-3 tracking-tight">
             Proposal Generator
