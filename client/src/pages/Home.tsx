@@ -20,11 +20,20 @@ export default function ProposalGenerator() {
     presenterName: '',
     exPrice: '85',
     tracePrice: '10',
-    blendedPrice: '40',
-    trialLeads: '10',
-    blendedComp: '10 Exclusive + 15 TraceAI',
+    exLeads: '10',
+    traceLeads: '15',
     optionalLeads: ''
   });
+
+  const blendedPrice = React.useMemo(() => {
+    const ex = parseFloat(formData.exPrice) || 0;
+    const tr = parseFloat(formData.tracePrice) || 0;
+    const exCount = parseInt(formData.exLeads) || 0;
+    const trCount = parseInt(formData.traceLeads) || 0;
+    const totalCount = exCount + trCount;
+    if (totalCount === 0) return '0.00';
+    return ((ex * exCount + tr * trCount) / totalCount).toFixed(2);
+  }, [formData.exPrice, formData.tracePrice, formData.exLeads, formData.traceLeads]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
@@ -150,7 +159,7 @@ export default function ProposalGenerator() {
             <X className="w-6 h-6" />
           </Button>
         </div>
-        <ProposalPreview data={formData} innerRef={previewRef} />
+        <ProposalPreview data={{ ...formData, blendedPrice }} innerRef={previewRef} />
       </div>
     );
   }
@@ -232,7 +241,7 @@ export default function ProposalGenerator() {
               <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase">Pricing</p>
               <span className="text-[#6B9AAE] text-[11px]">per lead</span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div className="space-y-2">
                 <Label htmlFor="exPrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
                   Exclusive <span className="text-[#00CFCF]">*</span>
@@ -263,44 +272,40 @@ export default function ProposalGenerator() {
                   />
                 </div>
               </div>
+            </div>
+            
+            <div className="flex items-baseline gap-2 mb-5 mt-8 border-t border-white/5 pt-8">
+              <p className="font-bold text-[#00CFCF] text-[10px] tracking-[0.14em] uppercase">Target Volume</p>
+              <span className="text-[#6B9AAE] text-[11px]">leads per week</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div className="space-y-2">
-                <Label htmlFor="blendedPrice" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  Blended
+                <Label htmlFor="exLeads" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  Exclusive Leads
                 </Label>
-                <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00CFCF] font-bold text-[13px]">$</span>
-                  <Input
-                    id="blendedPrice"
-                    value={formData.blendedPrice}
-                    onChange={handleInputChange}
-                    className="bg-black/25 border-white/[0.07] rounded-xl pl-8 pr-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
-                  />
-                </div>
+                <Input
+                  id="exLeads"
+                  value={formData.exLeads}
+                  onChange={handleInputChange}
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="traceLeads" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
+                  TraceAI Leads
+                </Label>
+                <Input
+                  id="traceLeads"
+                  value={formData.traceLeads}
+                  onChange={handleInputChange}
+                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
+                />
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="trialLeads" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  Trial Volume
-                </Label>
-                <Input
-                  id="trialLeads"
-                  value={formData.trialLeads}
-                  onChange={handleInputChange}
-                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="blendedComp" className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.08em]">
-                  Composition
-                </Label>
-                <Input
-                  id="blendedComp"
-                  value={formData.blendedComp}
-                  onChange={handleInputChange}
-                  className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
-                />
-              </div>
+            
+            <div className="p-4 rounded-xl bg-[#00CFCF]/5 border border-[#00CFCF]/10 flex items-center justify-between mt-6">
+               <span className="text-[11px] font-semibold text-[#00CFCF] uppercase tracking-[0.08em]">Calculated Blended Rate</span>
+               <span className="text-xl font-black text-white">${blendedPrice}</span>
             </div>
           </Card>
 

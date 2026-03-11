@@ -9,9 +9,9 @@ interface PreviewProps {
     presenterName: string;
     exPrice: string;
     tracePrice: string;
-    blendedPrice: string;
-    trialLeads: string;
-    blendedComp: string;
+    blendedPrice?: string;
+    exLeads?: string;
+    traceLeads?: string;
     optionalLeads: string;
   };
 }
@@ -490,12 +490,12 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
                <div className="p-8 rounded-[24px] bg-[#00CFCF] text-[#050D16] space-y-4 flex-1 flex flex-col justify-center">
                   <div className="space-y-1">
                     <p className="text-[10px] font-black uppercase tracking-widest opacity-60">Target Volume</p>
-                    <p className="text-3xl font-black italic">{data.trialLeads || "10"} Exc. + {data.trialLeads || "10"} TraceAI</p>
+                    <p className="text-3xl font-black italic">{data.exLeads || "10"} Exc. + {data.traceLeads || "10"} TraceAI</p>
                     <p className="text-xs font-bold uppercase tracking-widest opacity-80">Leads / Week</p>
                   </div>
                   <div className="space-y-2 pt-4 border-t border-[#050D16]/10">
                     <p className="text-[10px] font-black uppercase tracking-widest opacity-60">Composition</p>
-                    <p className="text-xs font-bold leading-relaxed">{data.blendedComp || "Standard Configuration"}</p>
+                    <p className="text-xs font-bold leading-relaxed">{data.exLeads || "10"} Exclusive & {data.traceLeads || "10"} TraceAI leads per week</p>
                   </div>
                </div>
 
