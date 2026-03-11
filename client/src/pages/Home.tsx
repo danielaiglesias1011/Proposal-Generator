@@ -77,8 +77,10 @@ export default function ProposalGenerator() {
         page.style.display = 'flex';
         
         // Use html-to-image which handles gradients and SVGs better
+        // Using pixelRatio: 3 (approx 288 DPI) for extremely crisp rendering
         const dataUrl = await toJpeg(page, {
-          quality: 0.98,
+          quality: 1.0,
+          pixelRatio: 3,
           width: PAGE_WIDTH,
           height: PAGE_HEIGHT,
           style: {
@@ -99,6 +101,8 @@ export default function ProposalGenerator() {
         if (i > 0) pdf.addPage();
         
         // Add image matching the exact dimensions of US Letter in pixels
+        // The image is rendered at 3x resolution but placed at 1x physical size
+        // This packs 3x the pixels into the same space, fixing blurriness
         pdf.addImage(dataUrl, 'JPEG', 0, 0, PAGE_WIDTH, PAGE_HEIGHT);
       }
 
