@@ -33,13 +33,12 @@ const Watermark = ({ n }: { n: string }) => (
   </div>
 );
 
-const PageHeader = ({ n, title }: { n: string; title: string }) => (
+const PageHeader = ({ n }: { n: string }) => (
   <div className="relative z-20 flex justify-between items-end border-b border-white/10 pb-8 mb-8 print:mb-6">
     <div className="flex flex-col gap-2">
       <div className="flex items-center">
-        <img src="/logo.png" alt="PeakIntent" className="h-5 object-contain" />
+        <img src="/logo.png" alt="PeakIntent" className="h-12 object-contain" />
       </div>
-      <h3 className="text-[10px] uppercase tracking-[0.4em] text-white/50 font-bold">{title}</h3>
     </div>
     <div className="flex flex-col items-end gap-1">
       <span className="text-[40px] font-black leading-none text-white/5 tracking-tighter tabular-nums">{n}</span>
@@ -83,19 +82,17 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
                <img src="/logo.png" alt="PeakIntent" className="h-12 object-contain" />
             </div>
             <div className="text-right mt-2">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
-                <div className="w-2 h-2 rounded-full bg-[#00CFCF] animate-pulse" />
-                <span className="text-[10px] uppercase tracking-[0.3em] text-[#00CFCF] font-black">
-                  Lead Generation Proposal
-                </span>
-              </span>
             </div>
           </div>
 
-          <div className="flex-1 flex flex-col justify-center items-center text-center">
+          <div className="flex-1 flex flex-col justify-center items-center text-center space-y-6">
              <h1 className="text-[110px] font-black tracking-[-0.05em] leading-[0.85] uppercase italic text-white drop-shadow-2xl max-w-[800px] mx-auto break-words">
                {data.clientName || "ENTERPRISE"}
              </h1>
+             
+             <h2 className="text-[28px] uppercase tracking-[0.4em] text-[#00CFCF] font-black mt-8">
+               Lead Generation Proposal
+             </h2>
           </div>
 
           <div className="grid grid-cols-2 pt-12 border-t border-white/10 gap-16 print:border-white/10">
@@ -137,7 +134,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-16 break-after-page">
         <DecorationGrid />
         <Watermark n="02" />
-        <PageHeader n="02" title="Table of Contents" />
+        <PageHeader n="02" />
         <div className="flex-1 flex flex-col justify-center relative z-10">
           <div className="grid grid-cols-12 gap-16 items-start">
             <div className="col-span-5 space-y-8 pr-4">
@@ -178,7 +175,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-16 break-after-page print:bg-[#050D16] print:text-white">
         <DecorationGrid />
         <Watermark n="04" />
-        <PageHeader n="04" title="Executive Summary" />
+        <PageHeader n="04" />
         <div className="space-y-6 flex-1 flex flex-col justify-center relative z-10">
           <div className="max-w-4xl space-y-4">
             <h2 className="text-6xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
@@ -231,7 +228,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-16 break-after-page print:bg-[#050D16] print:text-white">
         <DecorationGrid />
         <Watermark n="05" />
-        <PageHeader n="05" title="Lead Generation Plan" />
+        <PageHeader n="05" />
         <div className="flex-1 flex flex-col space-y-10 relative z-10 justify-center">
           <h2 className="text-7xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
             Lead Generation <br />
@@ -301,7 +298,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-16 break-after-page">
         <DecorationGrid />
         <Watermark n="06" />
-        <PageHeader n="06" title="Delivery Process" />
+        <PageHeader n="06" />
         <div className="flex-1 flex flex-col justify-center space-y-14 relative z-10">
           <h2 className="text-7xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
             Delivery <br />
@@ -363,7 +360,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-16 break-after-page">
         <DecorationGrid />
         <Watermark n="07" />
-        <PageHeader n="07" title="Optimization & Benefits" />
+        <PageHeader n="07" />
         <div className="flex-1 flex flex-col justify-center space-y-12 relative z-10">
           <h2 className="text-7xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
             Optimization & <br />
@@ -412,7 +409,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-16 break-after-page">
         <DecorationGrid />
         <Watermark n="08" />
-        <PageHeader n="08" title="Execution Roadmap" />
+        <PageHeader n="08" />
         <div className="flex-1 flex flex-col justify-center space-y-12 relative z-10">
           <h2 className="text-7xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
             Execution <br />
@@ -462,7 +459,7 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
       <section className="w-[8.5in] h-[11in] bg-[#050D16] text-white relative overflow-hidden flex flex-col p-16 print:p-16 break-after-page">
         <DecorationGrid />
         <Watermark n="09" />
-        <PageHeader n="09" title="Engagement & Pricing" />
+        <PageHeader n="09" />
         <div className="space-y-10 flex-1 flex flex-col justify-center relative z-10">
            <h2 className="text-7xl font-black tracking-tighter uppercase italic leading-[0.9] print:text-white">
              Engagement & <br /><span className="text-[#00CFCF]">Pricing</span>
