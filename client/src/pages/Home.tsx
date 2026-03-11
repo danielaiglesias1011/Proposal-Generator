@@ -18,10 +18,10 @@ export default function ProposalGenerator() {
     clientName: '',
     clientContact: '',
     presenterName: '',
-    exPrice: '85',
-    tracePrice: '10',
-    exLeads: '10',
-    traceLeads: '15',
+    exPrice: '',
+    tracePrice: '',
+    exLeads: '',
+    traceLeads: '',
     optionalLeads: ''
   });
 
@@ -197,7 +197,6 @@ export default function ProposalGenerator() {
                   id="clientName"
                   value={formData.clientName}
                   onChange={handleInputChange}
-                  placeholder="e.g. Stated Income Group"
                   className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                   required
                 />
@@ -210,7 +209,6 @@ export default function ProposalGenerator() {
                   id="clientContact"
                   value={formData.clientContact}
                   onChange={handleInputChange}
-                  placeholder="e.g. Jeffrey Stanger"
                   className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                 />
               </div>
@@ -228,7 +226,6 @@ export default function ProposalGenerator() {
                 id="presenterName"
                 value={formData.presenterName}
                 onChange={handleInputChange}
-                placeholder="e.g. Andre Couderec"
                 className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-6 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 border-none"
                 required
               />
@@ -324,7 +321,6 @@ export default function ProposalGenerator() {
                 value={formData.optionalLeads}
                 onChange={handleInputChange}
                 rows={4}
-                placeholder="e.g.&#10;Property Type&#10;Estimated Value"
                 className="bg-black/25 border-white/[0.07] rounded-xl px-4 py-3 text-white text-[13px] placeholder:text-white/20 focus:border-[#00CFCF]/60 focus:ring-[#00CFCF]/10 resize-none min-h-[120px] border-none"
               />
             </div>
