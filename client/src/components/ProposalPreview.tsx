@@ -1,5 +1,5 @@
 import React from 'react';
-import { Triangle, ShieldCheck, Radar, Check, Globe, Mail, CheckCircle2, BarChart3, LineChart, RefreshCcw, Target, Zap } from "lucide-react";
+import { Triangle, ShieldCheck, Radar, Check, Globe, Mail, CheckCircle2, BarChart3, LineChart, RefreshCcw, Target, Zap, ClipboardList, Send, Clock, MousePointer2, UserSearch, Database, Cpu, MessageSquare } from "lucide-react";
 import { proposalText } from "@/lib/proposal-content";
 
 interface PreviewProps {
@@ -314,13 +314,18 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
               <div className="h-px flex-1 bg-white/10" />
             </h3>
             <div className="grid grid-cols-4 gap-4">
-              {p.page6.exSteps.map((step, i) => (
+              {[
+                { text: p.page6.exSteps[0], Icon: ClipboardList },
+                { text: p.page6.exSteps[1], Icon: ShieldCheck },
+                { text: p.page6.exSteps[2], Icon: Send },
+                { text: p.page6.exSteps[3], Icon: Clock }
+              ].map((step, i) => (
                 <div key={i} className="p-6 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-6 flex flex-col min-h-[140px]">
-                  <div className="w-12 h-12 rounded-full border border-[#00CFCF]/30 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00CFCF]/20 to-transparent text-[#00CFCF] flex items-center justify-center text-xl font-black shadow-[0_0_15px_rgba(0,207,207,0.15)] relative">
+                  <div className="w-12 h-12 rounded-full border border-[#00CFCF]/30 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00CFCF]/20 to-transparent text-[#00CFCF] flex items-center justify-center shadow-[0_0_15px_rgba(0,207,207,0.15)] relative">
                     <div className="absolute inset-0 rounded-full border border-[#00CFCF]/50 scale-110 opacity-30" />
-                    {i+1}
+                    <step.Icon className="w-5 h-5" strokeWidth={2.5} />
                   </div>
-                  <p className="text-xs font-black uppercase tracking-widest leading-tight text-white mt-auto">{step}</p>
+                  <p className="text-xs font-black uppercase tracking-widest leading-tight text-white mt-auto">{step.text}</p>
                 </div>
               ))}
             </div>
@@ -332,13 +337,20 @@ export default function ProposalPreview({ data, innerRef }: PreviewProps & { inn
               <div className="h-px flex-1 bg-white/10" />
             </h3>
             <div className="grid grid-cols-3 gap-4">
-              {p.page6.traceRow1.map((item, i) => (
+              {[
+                { text: p.page6.traceRow1[0], Icon: MousePointer2 },
+                { text: p.page6.traceRow1[1], Icon: UserSearch },
+                { text: p.page6.traceRow1[2], Icon: Database },
+                { text: p.page6.traceRow1[3] || "Process Data", Icon: Cpu },
+                { text: p.page6.traceRow1[4] || "AI Verification", Icon: ShieldCheck },
+                { text: p.page6.traceRow1[5] || "Contact Prospects", Icon: MessageSquare }
+              ].slice(0, p.page6.traceRow1.length).map((item, i) => (
                 <div key={i} className="p-6 rounded-[24px] bg-white/[0.03] border border-white/10 space-y-6 flex flex-col min-h-[140px]">
-                  <div className="w-12 h-12 rounded-full border border-[#00CFCF]/30 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00CFCF]/20 to-transparent text-[#00CFCF] flex items-center justify-center text-xl font-black shadow-[0_0_15px_rgba(0,207,207,0.15)] relative">
+                  <div className="w-12 h-12 rounded-full border border-[#00CFCF]/30 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00CFCF]/20 to-transparent text-[#00CFCF] flex items-center justify-center shadow-[0_0_15px_rgba(0,207,207,0.15)] relative">
                     <div className="absolute inset-0 rounded-full border border-[#00CFCF]/50 scale-110 opacity-30" />
-                    {i+1}
+                    <item.Icon className="w-5 h-5" strokeWidth={2.5} />
                   </div>
-                  <p className="text-xs font-black uppercase tracking-widest leading-tight text-white mt-auto">{item}</p>
+                  <p className="text-xs font-black uppercase tracking-widest leading-tight text-white mt-auto">{item.text}</p>
                 </div>
               ))}
             </div>
